@@ -107,7 +107,24 @@
       padding: 3.2rem 1.25rem 3.6rem;
       position: relative;
       overflow: hidden;
-      background: transparent;
+      background: #2a0028;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 62%;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(42, 0, 40, 0.18), rgba(42, 0, 40, 0.38));
+      z-index: 1;
     }
 
     .hero-content {
@@ -330,6 +347,83 @@
       line-height: 1.55;
     }
 
+    .make-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #ffe6fb;
+    }
+
+    .make-card-more .make-card-icon {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      clip-path: none;
+      border-radius: 14px;
+      background: var(--field);
+      border: 3px dashed var(--hot);
+    }
+
+    .make-card-more .make-card-icon span {
+      width: auto;
+      height: auto;
+      clip-path: none;
+      background: transparent;
+      font-size: 2rem;
+    }
+
+    /* DRESS UP */
+    .dressup { background: transparent; }
+
+    .dressup-lead {
+      color: var(--ink);
+      font-size: 1.05rem;
+      font-weight: 700;
+      max-width: 640px;
+      margin: 0 auto 1.4rem;
+      line-height: 1.6;
+    }
+
+    .dressup-grid {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .dressup-grid img {
+      width: min(360px, 100%);
+      height: 460px;
+      object-fit: cover;
+      border-radius: 22px;
+      border: 4px solid var(--hot);
+      box-shadow: 5px 5px 0 var(--plum);
+      background: var(--field);
+    }
+
+    .booth-band {
+      margin: 0;
+      line-height: 0;
+    }
+
+    .booth-band img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      object-position: center 45%;
+    }
+
+    .booth-caption {
+      line-height: 1.4;
+      text-align: center;
+      font-weight: 800;
+      color: var(--plum);
+      background: var(--field);
+      padding: 0.7rem 1rem 0.2rem;
+      letter-spacing: 0.04em;
+    }
+
     /* GALLERY */
     .gallery { background: transparent; }
     .gallery-category { margin-bottom: 2.5rem; }
@@ -377,6 +471,18 @@
 
     /* SHOWS */
     .shows { background: transparent; }
+
+    .shows-photo {
+      width: min(420px, 100%);
+      margin: 0 auto 1.4rem;
+      border-radius: 22px;
+      border: 4px solid var(--hot);
+      box-shadow: 5px 5px 0 var(--plum);
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: center 20%;
+      background: var(--field);
+    }
 
     .shows-intro {
       color: var(--ink);
@@ -533,7 +639,8 @@
 
     @media (max-width: 600px) {
       section { padding: 3rem 1rem; }
-      .hero { min-height: 0; padding: 1.6rem 0.85rem 2rem; }
+      .hero { min-height: 72vh; padding: 2rem 0.85rem; }
+      .hero-photo { object-position: center 78%; }
       .hero-content {
         padding: 1.25rem 0.95rem 1.15rem;
         border-radius: 24px;
@@ -544,6 +651,8 @@
       .show-card { flex-wrap: wrap; }
       .show-tag { margin-left: 0; }
       .rae-photo { width: min(260px, 78vw); }
+      .dressup-grid img { height: 380px; }
+      .shows-photo { width: min(320px, 100%); }
     }
 
     @media (max-width: 360px) {
@@ -576,6 +685,7 @@
 
   <!-- HERO -->
   <section class="hero" id="home">
+    <img class="hero-photo" src="images/booth-hall.jpg" alt="the pretty kitty place table at a card show, with a pink tablecloth" width="1600" height="1200" fetchpriority="high" decoding="async" />
     <div class="floating-stars" aria-hidden="true">
       <span class="star s1">*</span>
       <span class="star s2">~</span>
@@ -587,7 +697,7 @@
     <div class="hero-content">
       <span class="hero-eyebrow">handmade with love * pokemon card shows</span>
       <h1>pretty kitty <span>place</span></h1>
-      <p class="hero-sub">keychains · magnets · pokemon cards · good vibes</p>
+      <p class="hero-sub">keychains · magnets · decoden · pokemon cards · good vibes</p>
       <a href="#shows" class="btn-main">see upcoming shows :)</a>
     </div>
   </section>
@@ -600,12 +710,30 @@
       <div class="about-layout">
         <img class="rae-photo" src="images/rae.jpg" alt="rae with cat ears, pretty kitty place" />
         <div class="about-copy">
-          <p>welcome to pretty kitty place -- my little corner of the vendor world! i make handmade keychains and magnets featuring original characters and designs, and i vend at pokemon card shows where i also bring cards to trade and sell.</p>
+          <p>welcome to pretty kitty place -- my little corner of the vendor world! i make handmade keychains and magnets featuring original characters and designs, plus decoden top loaders, and i vend at pokemon card shows where i also bring cards to trade and sell.</p>
           <p>every piece i make is designed by me and made with love. come find my table at a show near you -- i'd love to meet you! &lt;3</p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- AT THE SHOWS -->
+  <section class="dressup" id="dressup">
+    <div class="container">
+      <span class="section-tag">* at the shows *</span>
+      <h2>i love dressing up :)</h2>
+      <p class="dressup-lead">costumes aren't just for halloween -- if you see a pink table and someone in a cute outfit, that's probably me &lt;3</p>
+      <div class="dressup-grid">
+        <img src="images/costume-booth.jpg" alt="rae in costume in front of her pink booth" width="893" height="1339" loading="lazy" decoding="async" />
+        <img src="images/costume-mouse.jpg" alt="rae in a mouse costume holding a plush" width="1066" height="1600" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <figure class="booth-band">
+    <img src="images/booth-table.jpg" alt="the pink pretty kitty place table set up for a card show" width="1600" height="1200" loading="lazy" decoding="async" />
+    <figcaption class="booth-caption">the table, all pink :)</figcaption>
+  </figure>
 
   <!-- WHAT I MAKE -->
   <section class="makes" id="makes">
@@ -614,19 +742,29 @@
       <h2>find at my table</h2>
       <div class="makes-grid">
         <div class="make-card">
-          <div class="make-card-icon"><span>:D</span></div>
+          <img class="make-photo" src="images/keychain-board.jpg" alt="a pink pegboard covered in handmade keychains" width="1350" height="1600" loading="lazy" decoding="async" />
           <h3>keychains</h3>
           <p>handmade original designs -- cute, kawaii, and one-of-a-kind. perfect for bags, backpacks, and beyond.</p>
         </div>
         <div class="make-card">
-          <div class="make-card-icon"><span>:)</span></div>
+          <img class="make-photo" src="images/magnets-board.jpg" alt="a pink board of round pokemon magnets" width="1600" height="1200" loading="lazy" decoding="async" />
           <h3>magnets</h3>
           <p>original character magnets that are almost too cute to put on a fridge. almost.</p>
         </div>
         <div class="make-card">
-          <div class="make-card-icon"><span>^_^</span></div>
+          <img class="make-photo" src="images/decoden.jpg" alt="handmade decoden top loaders with cute charms around the edges" width="1600" height="1421" loading="lazy" decoding="async" />
+          <h3>decoden top loaders</h3>
+          <p>handmade decorated card holders -- little charms all around the edge. slide a card in and it's ready to show off :)</p>
+        </div>
+        <div class="make-card">
+          <img class="make-photo" src="images/cards2.jpg" alt="pokemon cards" width="2660" height="3547" loading="lazy" decoding="async" />
           <h3>pokemon cards</h3>
           <p>singles, sets, and fun pulls. stop by my table to browse, trade, or add to your collection.</p>
+        </div>
+        <div class="make-card make-card-more">
+          <div class="make-card-icon"><span>:)</span></div>
+          <h3>and more!</h3>
+          <p>the table changes with what i have in stock and what i've had time to make :) sometimes you'll find hand-sewn scrunchies, hand-sewn dog &amp; cat bandanas, mini phone charm keychains, hair clips, and more &lt;3</p>
         </div>
       </div>
     </div>
@@ -641,12 +779,14 @@
       <div class="gallery-category">
         <h3 class="gallery-label">keychains</h3>
         <div class="gallery-grid">
-          <!-- swap in your real filenames! -->
           <div class="gallery-item">
-            <img src="images/keychain1.jpg" alt="keychain" />
+            <img src="images/keychain-board.jpg" alt="a pink pegboard of handmade keychains" width="1350" height="1600" loading="lazy" decoding="async" />
           </div>
           <div class="gallery-item">
-            <img src="images/keychain2.jpg" alt="keychain" />
+            <img src="images/keychain1.jpg" alt="keychain" width="2358" height="3144" loading="lazy" decoding="async" />
+          </div>
+          <div class="gallery-item">
+            <img src="images/keychain2.jpg" alt="keychain" width="1972" height="2630" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -655,10 +795,13 @@
         <h3 class="gallery-label">magnets</h3>
         <div class="gallery-grid">
           <div class="gallery-item">
-            <img src="images/magnet1.jpg" alt="magnet" />
+            <img src="images/magnets-board.jpg" alt="round pokemon magnets on a pink board" width="1600" height="1200" loading="lazy" decoding="async" />
           </div>
           <div class="gallery-item">
-            <img src="images/magnet2.jpg" alt="magnet" />
+            <img src="images/magnet-close-1.jpg" alt="round domed pokemon magnets" width="1200" height="683" loading="lazy" decoding="async" />
+          </div>
+          <div class="gallery-item">
+            <img src="images/magnet-close-2.jpg" alt="round domed pokemon magnets" width="1200" height="928" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -667,10 +810,19 @@
         <h3 class="gallery-label">pokemon cards</h3>
         <div class="gallery-grid">
           <div class="gallery-item">
-            <img src="images/cards1.jpg" alt="pokemon cards" />
+            <img src="images/cards-binder.jpg" alt="pokemon cards in binders on the pink table" width="1250" height="660" loading="lazy" decoding="async" />
           </div>
           <div class="gallery-item">
-            <img src="images/cards2.jpg" alt="pokemon cards" />
+            <img src="images/cards2.jpg" alt="pokemon cards" width="2660" height="3547" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-category">
+        <h3 class="gallery-label">decoden top loaders</h3>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <img src="images/decoden.jpg" alt="handmade decoden top loaders" width="1600" height="1421" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -684,6 +836,7 @@
       <span class="section-tag">* upcoming shows *</span>
       <h2>come find me! :D</h2>
       <p class="shows-intro">here's where i'll be vending -- hope to see you there! &lt;3</p>
+      <img class="shows-photo" src="images/rae-booth.jpg" alt="rae at her pink booth" width="1200" height="1600" loading="lazy" decoding="async" />
 
       <div class="shows-list">
 
