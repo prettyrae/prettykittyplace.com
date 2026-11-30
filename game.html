@@ -6,16 +6,16 @@
   <title>feed tiple! · pretty kitty place</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pink:      #f7a8c4;
-      --pink-light:#fce4ec;
-      --pink-deep: #e91e8c;
-      --dark-pink: #c2185b;
-      --cream:     #fff8f9;
-      --text:      #3d1c3a;
-      --text-soft: #7b4f7a;
+      --pink:      #fc58fc;
+      --pink-light:#f8d4f8;
+      --pink-deep: #400040;
+      --dark-pink: #400040;
+      --cream:     #fff6fd;
+      --text:      #400040;
+      --text-soft: #400040;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +23,9 @@
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(160deg, #fce4ec 0%, #fff0f5 60%, #fce4ec 100%);
+      background-color: #f8d4f8;
+      background-image: radial-gradient(circle, #e48adf 1.05px, transparent 1.2px);
+      background-size: 7px 7px;
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -38,24 +40,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid var(--pink-light);
-      background: rgba(255,248,249,0.8);
-      backdrop-filter: blur(10px);
+      border-bottom: 4px solid #400040;
+      background-color: #f8d4f8;
+      background-image: radial-gradient(circle, #e48adf 1.05px, transparent 1.2px);
+      background-size: 7px 7px;
     }
 
     header a {
-      font-family: 'Fredoka One', cursive;
-      color: var(--pink-deep);
+      font-family: 'Baloo 2', cursive;
+      color: #400040;
       text-decoration: none;
       font-size: 1rem;
+      font-weight: 800;
     }
 
-    header a:hover { color: var(--dark-pink); }
+    header a:hover { color: #400040; }
 
-    .logo-text {
-      font-family: 'Fredoka One', cursive;
-      font-size: 1.1rem;
-      color: var(--pink-deep);
+    .logo-link img {
+      height: 58px;
+      width: auto;
+      display: block;
     }
 
     /* ── Game Container ── */
@@ -69,10 +73,14 @@
       max-width: 500px;
     }
 
-    h1 {
-      font-family: 'Fredoka One', cursive;
-      font-size: 2.2rem;
-      color: var(--text);
+      h1 {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+      font-size: 2.4rem;
+      color: #fc58fc;
+      -webkit-text-stroke: 0.045em #400040;
+      paint-order: stroke fill;
+      line-height: 1.1;
     }
 
     /* ── Happiness Meter ── */
@@ -94,16 +102,16 @@
 
     #mood-label {
       font-size: 1rem;
-      font-family: 'Fredoka One', cursive;
-      color: var(--pink-deep);
+      font-family: 'Baloo 2', cursive;
+      color: #400040;
     }
 
     .meter-bar {
       width: 100%;
       height: 22px;
-      background: white;
+      background: var(--cream);
       border-radius: 99px;
-      border: 2px solid var(--pink);
+      border: 3px solid var(--dark-pink);
       overflow: hidden;
       box-shadow: inset 0 2px 6px rgba(233,30,140,0.08);
     }
@@ -160,9 +168,9 @@
 
     /* ── Status Message ── */
     #status-msg {
-      font-family: 'Fredoka One', cursive;
+      font-family: 'Baloo 2', cursive;
       font-size: 1.1rem;
-      color: var(--pink-deep);
+      color: #400040;
       min-height: 1.5rem;
       text-align: center;
       transition: opacity 0.3s;
@@ -173,22 +181,23 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      background: linear-gradient(135deg, var(--pink-deep), var(--dark-pink));
-      color: white;
-      font-family: 'Fredoka One', cursive;
+      background: #fc58fc;
+      color: #400040;
+      font-family: 'Baloo 2', cursive;
+      font-weight: 700;
       font-size: 1.2rem;
-      border: none;
+      border: 3px solid #400040;
       padding: 0.9rem 2.2rem;
       border-radius: 99px;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(233,30,140,0.35);
+      box-shadow: 4px 4px 0 #400040;
       transition: transform 0.15s, box-shadow 0.15s;
       user-select: none;
     }
 
     #feed-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 28px rgba(233,30,140,0.45);
+      box-shadow: 6px 6px 0 #400040;
     }
 
     #feed-btn:active { transform: scale(0.96); }
@@ -221,7 +230,7 @@
 <body>
 
   <header>
-    <div class="logo-text">✦ pretty kitty place ✦</div>
+    <a href="index.html" class="logo-link"><img src="images/logo.png" alt="pretty kitty place" /></a>
     <a href="index.html">← back home</a>
   </header>
 
@@ -393,11 +402,11 @@
 
       // color shifts red when low
       if (pct < 25) {
-        meterFill.style.background = 'linear-gradient(90deg, #ff8a80, #e53935)';
+        meterFill.style.background = 'linear-gradient(90deg, #e070c8, #400040)';
       } else if (pct < 50) {
-        meterFill.style.background = 'linear-gradient(90deg, #ffab91, #e91e8c)';
+        meterFill.style.background = 'linear-gradient(90deg, #ff8af0, #a02088)';
       } else {
-        meterFill.style.background = 'linear-gradient(90deg, #f7a8c4, #e91e8c)';
+        meterFill.style.background = 'linear-gradient(90deg, #ffb0f8, #fc58fc)';
       }
 
       const mood = moods.find(m => pct >= m.min);
