@@ -104,13 +104,8 @@
       padding: 3.2rem 1.25rem 3.6rem;
       position: relative;
       overflow: hidden;
+      isolation: isolate;
       background-color: #f7b0e6;
-      background-image:
-        radial-gradient(circle, #fff 1.15px, transparent 1.6px),
-        radial-gradient(circle, #ffe8fb 1.5px, transparent 2px),
-        radial-gradient(circle, rgba(255, 255, 255, 0.9) 0.7px, transparent 1.1px);
-      background-size: 52px 52px, 84px 84px, 30px 30px;
-      background-position: 6px 10px, 28px 36px, 0 0;
     }
 
     .hero-content {
@@ -248,39 +243,52 @@
 
     .about p:last-child { margin-bottom: 0; }
 
-    h2.ears {
+    /* scattered glitter, one unique field shown in a different crop per section */
+    .about,
+    .dressup,
+    .makes,
+    .gallery,
+    .shows,
+    .connect,
+    footer,
+    .booth-caption {
       position: relative;
-      display: block;
-      width: fit-content;
-      margin: 0.55rem auto 1rem;
+      isolation: isolate;
     }
-    h2.ears::before,
-    h2.ears::after,
-    .make-card.ears::before,
-    .make-card.ears::after {
+
+    .hero::before,
+    .about::before,
+    .dressup::before,
+    .makes::before,
+    .gallery::before,
+    .shows::before,
+    .connect::before,
+    footer::before,
+    .booth-caption::before {
       content: "";
       position: absolute;
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 52'%3E%3Cpolygon points='20,1 2,50 38,50' fill='%23fc58fc' stroke='%23400040' stroke-width='3' stroke-linejoin='miter'/%3E%3Cpolygon points='20,20 12,46 28,46' fill='%23ffd6f8'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-      transform-origin: 50% 100%;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: url("images/glitter-field.svg");
+      background-repeat: no-repeat;
+      background-size: 2000px 7600px;
+      animation: twinkle 3.6s ease-in-out infinite;
     }
-    h2.ears::before,
-    h2.ears::after {
-      top: -0.46em;
-      width: 0.48em;
-      height: 0.62em;
-    }
-    h2.ears::before { left: 0.12em; transform: rotate(-22deg); }
-    h2.ears::after { right: 0.12em; transform: rotate(22deg); }
+    .hero::before { background-position: -180px -40px; }
+    .about::before { background-position: -940px -780px; }
+    .dressup::before { background-position: -60px -1680px; }
+    .booth-caption::before { background-position: -500px -2300px; }
+    .makes::before { background-position: -720px -2860px; }
+    .gallery::before { background-position: -30px -3900px; }
+    .shows::before { background-position: -860px -5100px; }
+    .connect::before { background-position: -240px -6200px; }
+    footer::before { background-position: -1100px -6900px; }
 
-    .make-card.ears { position: relative; }
-    .make-card.ears::before,
-    .make-card.ears::after {
-      top: -18px;
-      width: 20px;
-      height: 26px;
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.88; }
+      50% { opacity: 1; }
     }
-    .make-card.ears::before { left: 26px; transform: rotate(-20deg); }
-    .make-card.ears::after { right: 26px; transform: rotate(20deg); }
 
     /* WHAT I MAKE */
     .makes { background: var(--field-2); }
@@ -705,6 +713,15 @@
     @media (prefers-reduced-motion: reduce) {
       .star { animation: none; }
       .glitter-burst { display: none; }
+      .hero::before,
+      .about::before,
+      .dressup::before,
+      .makes::before,
+      .gallery::before,
+      .shows::before,
+      .connect::before,
+      footer::before,
+      .booth-caption::before { animation: none; opacity: 1; }
       .btn-main, .make-card, .show-card, .gallery-item img, .socials-handle { transition: none; }
     }
   </style>
@@ -756,7 +773,7 @@
   <section class="about" id="about">
     <div class="container">
       <span class="section-tag">* about me *</span>
-      <h2 class="ears">hi, i'm rae! :)</h2>
+      <h2>hi, i'm rae! :)</h2>
       <p>welcome to pretty kitty place -- my little corner of the vendor world! i make handmade keychains, magnets, and decoden top loaders, and i vend at pokemon card shows.</p>
       <p>i love vending for the community. pokemon is about the community and the kids, and i pretty much always have free stuff for kids at my table, like free stickers or free bracelets :)</p>
       <p>every piece i make is made with love. come find my table at a show near you -- i'd love to meet you! &lt;3</p>
@@ -767,7 +784,7 @@
   <section class="dressup" id="dressup">
     <div class="container">
       <span class="section-tag">* at the shows *</span>
-      <h2 class="ears">i love dressing up :)</h2>
+      <h2>i love dressing up :)</h2>
       <p class="dressup-lead">costumes aren't just for halloween -- if you see a pink table and someone in a cute outfit, that's probably me &lt;3</p>
       <div class="dressup-grid">
         <img src="images/costume-booth.jpg" alt="rae in costume in front of her pink booth" width="893" height="1339" loading="lazy" decoding="async" />
@@ -785,19 +802,19 @@
   <section class="makes" id="makes">
     <div class="container">
       <span class="section-tag">* what i make *</span>
-      <h2 class="ears">find at my table</h2>
+      <h2>find at my table</h2>
       <div class="makes-grid">
         <div class="make-card">
           <img class="make-photo" src="images/keychain-board.jpg" alt="a pink pegboard covered in handmade keychains" width="1350" height="1600" loading="lazy" decoding="async" />
           <h3>keychains</h3>
           <p>handmade, cute, and kawaii. perfect for bags, backpacks, and beyond.</p>
         </div>
-        <div class="make-card ears">
+        <div class="make-card">
           <img class="make-photo" src="images/magnets-board.jpg" alt="a pink board of round pokemon magnets" width="1600" height="1200" loading="lazy" decoding="async" />
           <h3>magnets</h3>
           <p>round pokemon magnets that are almost too cute to put on a fridge. almost.</p>
         </div>
-        <div class="make-card ears">
+        <div class="make-card">
           <img class="make-photo" src="images/decoden.jpg" alt="handmade decoden top loaders with cute charms around the edges" width="1600" height="1421" loading="lazy" decoding="async" />
           <h3>decoden top loaders</h3>
           <p>handmade decorated card holders -- little charms all around the edge. slide a card in and it's ready to show off :)</p>
@@ -880,7 +897,7 @@
   <section class="shows" id="shows">
     <div class="container">
       <span class="section-tag">* upcoming shows *</span>
-      <h2 class="ears">come find me! :D</h2>
+      <h2>come find me! :D</h2>
       <p class="shows-intro">here's where i'll be vending -- hope to see you there! &lt;3</p>
       <img class="shows-photo" src="images/rae-booth.jpg" alt="rae at her pink booth" width="1200" height="1600" loading="lazy" decoding="async" />
 
